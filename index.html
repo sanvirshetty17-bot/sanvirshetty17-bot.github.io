@@ -1,0 +1,1446 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Sanvi Shetty — Information Science and Engineering student, programming learner, and aspiring software engineer.">
+  <meta name="theme-color" content="#f7f8ff">
+  <title>Sanvi Shetty | Portfolio</title>
+
+  <style>
+    :root {
+      --bg: #f7f8ff;
+      --surface: #ffffff;
+      --ink: #18213b;
+      --muted: #66708a;
+      --primary: #6857d9;
+      --primary-dark: #5140c3;
+      --blue: #4c83e6;
+      --line: #e8eaf5;
+      --soft: #efedff;
+      --shadow: 0 18px 55px rgba(38, 42, 91, .09);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 86px;
+    }
+
+    body {
+      font-family: Inter, ui-sans-serif, system-ui,
+        -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+    }
+
+    .container {
+      width: min(1120px, calc(100% - 40px));
+      margin: auto;
+    }
+
+    /* NAVIGATION */
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(247,248,255,.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(226,229,244,.8);
+    }
+
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-weight: 850;
+      letter-spacing: -.7px;
+      font-size: 1.12rem;
+    }
+
+    .brand span {
+      color: var(--primary);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 25px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: #535d78;
+      font-size: .91rem;
+      font-weight: 650;
+      transition: color .2s;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: var(--primary);
+    }
+
+    .menu-toggle {
+      display: none;
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+      border-radius: 12px;
+      padding: 9px 12px;
+      cursor: pointer;
+    }
+
+    /* HOME */
+
+    .hero {
+      padding: 100px 0 82px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before,
+    .hero::after {
+      content: "";
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(2px);
+      z-index: -1;
+    }
+
+    .hero::before {
+      width: 360px;
+      height: 360px;
+      right: -100px;
+      top: 10px;
+      background: radial-gradient(
+        circle, rgba(104,87,217,.16), transparent 68%
+      );
+    }
+
+    .hero::after {
+      width: 280px;
+      height: 280px;
+      left: -140px;
+      bottom: -100px;
+      background: radial-gradient(
+        circle, rgba(76,131,230,.13), transparent 70%
+      );
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.35fr .65fr;
+      align-items: center;
+      gap: 55px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--primary);
+      background: var(--soft);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 750;
+      margin-bottom: 22px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--primary);
+    }
+
+    h1 {
+      font-size: clamp(2.7rem, 6vw, 4.7rem);
+      line-height: 1.08;
+      letter-spacing: -2.8px;
+      margin-bottom: 20px;
+    }
+
+    .gradient-text {
+      background: linear-gradient(
+        100deg, var(--primary), var(--blue)
+      );
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-copy {
+      color: var(--muted);
+      font-size: 1.08rem;
+      max-width: 650px;
+      margin-bottom: 14px;
+    }
+
+    .hero-meta {
+      color: #4e5872;
+      font-weight: 650;
+      margin: 0 0 29px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      padding: 12px 19px;
+      border-radius: 12px;
+      font-weight: 750;
+      font-size: .93rem;
+      transition: transform .2s, box-shadow .2s, background .2s;
+    }
+
+    .btn:hover {
+      transform: translateY(-3px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: linear-gradient(
+        110deg, var(--primary), var(--blue)
+      );
+      box-shadow: 0 10px 24px rgba(91,87,210,.22);
+    }
+
+    .btn-secondary {
+      background: white;
+      border: 1px solid var(--line);
+      color: var(--ink);
+    }
+
+    .profile-card {
+      background: var(--surface);
+      border: 1px solid rgba(230,232,246,.9);
+      border-radius: 28px;
+      padding: 28px;
+      box-shadow: var(--shadow);
+      transform: rotate(1.5deg);
+    }
+
+    .avatar {
+      width: 100%;
+      aspect-ratio: 1.12;
+      border-radius: 20px;
+      background: linear-gradient(145deg, #e8e5ff, #e3f0ff);
+      display: grid;
+      place-items: center;
+      color: var(--primary);
+      font-size: 5.2rem;
+      font-weight: 850;
+      letter-spacing: -5px;
+    }
+
+    .profile-card h3 {
+      margin-top: 19px;
+      font-size: 1.1rem;
+    }
+
+    .profile-card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .profile-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 15px;
+    }
+
+    .profile-tags span,
+    .tag {
+      background: #f1f2fb;
+      color: #555f7c;
+      border-radius: 8px;
+      padding: 5px 9px;
+      font-size: .76rem;
+      font-weight: 700;
+    }
+
+    /* COMMON SECTIONS */
+
+    section {
+      padding: 82px 0;
+    }
+
+    .section-heading {
+      margin-bottom: 34px;
+      max-width: 680px;
+    }
+
+    .section-kicker {
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      font-size: .75rem;
+      font-weight: 850;
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 2.65rem);
+      line-height: 1.2;
+      letter-spacing: -1.2px;
+      margin: 8px 0 12px;
+    }
+
+    .section-heading p,
+    .muted {
+      color: var(--muted);
+    }
+
+    .panel,
+    .activity-card,
+    .project-card,
+    .skill-card,
+    .goal-card,
+    .contact-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: 0 9px 30px rgba(38,42,91,.045);
+    }
+
+    /* ABOUT */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    .panel {
+      padding: 28px;
+    }
+
+    .panel p + p {
+      margin-top: 13px;
+    }
+
+    .journey-list {
+      display: grid;
+      gap: 15px;
+      margin-top: 7px;
+    }
+
+    .journey-item {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+    }
+
+    .journey-icon {
+      flex: 0 0 36px;
+      height: 36px;
+      display: grid;
+      place-items: center;
+      border-radius: 11px;
+      background: var(--soft);
+      color: var(--primary);
+      font-weight: 850;
+    }
+
+    .journey-item strong {
+      display: block;
+      font-size: .95rem;
+    }
+
+    .journey-item span {
+      display: block;
+      color: var(--muted);
+      font-size: .87rem;
+    }
+
+    /* ACTIVITIES */
+
+    .activities-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .activity-card {
+      padding: 25px;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: transform .22s, box-shadow .22s;
+    }
+
+    .activity-card:hover,
+    .project-card:hover,
+    .skill-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow);
+    }
+
+    .number {
+      color: #a7a2e9;
+      font-size: .78rem;
+      font-weight: 850;
+      letter-spacing: 1px;
+    }
+
+    .activity-card h3,
+    .project-card h3 {
+      margin: 9px 0 8px;
+      font-size: 1.12rem;
+    }
+
+    .activity-card p,
+    .project-card p {
+      color: var(--muted);
+      font-size: .91rem;
+    }
+
+    .activity-icon {
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      border-radius: 13px;
+      background: var(--soft);
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 13px;
+    }
+
+    .activity-card .tag {
+      display: inline-block;
+      margin-top: 17px;
+    }
+
+    .project-link {
+      margin-top: auto;
+      padding-top: 16px;
+      color: var(--primary);
+      font-weight: 800;
+      font-size: .9rem;
+    }
+
+    .project-link:hover {
+      color: var(--primary-dark);
+    }
+
+    /* PROJECTS */
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 18px;
+    }
+
+    .project-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      min-height: 235px;
+      transition: transform .22s, box-shadow .22s;
+    }
+
+    .project-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .project-mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 13px;
+      display: grid;
+      place-items: center;
+      background: #edf2ff;
+      color: var(--blue);
+      font-weight: 900;
+    }
+
+    .project-card p {
+      margin-bottom: 20px;
+    }
+
+    /* SKILLS */
+
+    .skills-wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 27px;
+      transition: transform .22s, box-shadow .22s;
+    }
+
+    .skill-card h3 {
+      margin-bottom: 17px;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .chips span {
+      padding: 9px 13px;
+      background: #f1f2fb;
+      border: 1px solid #e8e9f5;
+      border-radius: 10px;
+      color: #46516f;
+      font-weight: 700;
+      font-size: .86rem;
+    }
+
+    /* CAREER GOALS */
+
+    .goal-card {
+      padding: 32px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 24px;
+      align-items: center;
+      background: linear-gradient(120deg, #fff, #f1f0ff);
+    }
+
+    .goal-card p {
+      color: var(--muted);
+      max-width: 760px;
+    }
+
+    .goal-symbol {
+      width: 72px;
+      height: 72px;
+      border-radius: 22px;
+      display: grid;
+      place-items: center;
+      background: white;
+      color: var(--primary);
+      font-size: 2rem;
+      box-shadow: 0 10px 25px rgba(78,73,170,.1);
+    }
+
+    /* CONTACT */
+
+    .contact-card {
+      padding: 34px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+    }
+
+    .contact-card p {
+      color: var(--muted);
+      margin-top: 7px;
+    }
+
+    /* FOOTER */
+
+    footer {
+      padding: 27px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .86rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .footer-inner a {
+      color: var(--primary);
+      font-weight: 750;
+    }
+
+    /* ANIMATIONS */
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity .65s ease, transform .65s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+      }
+
+      .reveal {
+        opacity: 1;
+        transform: none;
+      }
+    }
+
+    /* TABLET */
+
+    @media (max-width: 850px) {
+      .nav-links {
+        gap: 15px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1fr .72fr;
+        gap: 28px;
+      }
+
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    /* MOBILE */
+
+    @media (max-width: 680px) {
+      .container {
+        width: min(100% - 32px, 540px);
+      }
+
+      .nav {
+        min-height: 68px;
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 68px;
+        left: 0;
+        right: 0;
+        padding: 18px 22px 22px;
+        background: rgba(255,255,255,.98);
+        border-bottom: 1px solid var(--line);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+      }
+
+      .nav-links.open {
+        display: flex;
+      }
+
+      .hero {
+        padding: 67px 0 55px;
+      }
+
+      .hero-grid,
+      .about-grid,
+      .skills-wrap {
+        grid-template-columns: 1fr;
+      }
+
+      .profile-card {
+        max-width: 310px;
+        transform: none;
+      }
+
+      .avatar {
+        aspect-ratio: 1.45;
+        font-size: 4.5rem;
+      }
+
+      section {
+        padding: 62px 0;
+      }
+
+      .activities-grid,
+      .projects-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .goal-card,
+      .contact-card {
+        grid-template-columns: 1fr;
+        display: flex;
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .goal-symbol {
+        width: 58px;
+        height: 58px;
+      }
+
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVIGATION -->
+
+  <header class="site-header">
+    <nav class="nav container" aria-label="Main navigation">
+
+      <a class="brand" href="#home">Sanvi<span>.</span></a>
+
+      <button
+        class="menu-toggle"
+        id="menuToggle"
+        aria-label="Open navigation menu"
+        aria-expanded="false">
+        ☰
+      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#activities">Activities</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#goals">Goals</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- HOME -->
+
+    <section class="hero" id="home">
+
+      <div class="container hero-grid">
+
+        <div>
+
+          <div class="eyebrow">
+            Welcome to my portfolio
+          </div>
+
+          <h1>
+            Hi, I'm
+            <span class="gradient-text">Sanvi Shetty.</span>
+          </h1>
+
+          <p class="hero-copy">
+            I'm a B.Tech Information Science and Engineering student
+            at REVA University, building my foundation in programming
+            and exploring how technology can solve real-world problems.
+          </p>
+
+          <p class="hero-meta">
+            2nd Year · Information Science &amp; Engineering · REVA University
+          </p>
+
+          <div class="actions">
+
+            <a class="btn btn-primary" href="#projects">
+              Explore my work <span aria-hidden="true">↗</span>
+            </a>
+
+            <a
+              class="btn btn-secondary"
+              href="https://github.com/sanvirshetty17-bot"
+              target="_blank"
+              rel="noopener noreferrer">
+              GitHub profile ↗
+            </a>
+
+          </div>
+
+        </div>
+
+        <aside class="profile-card" aria-label="Profile summary">
+
+          <div class="avatar" aria-hidden="true">
+            SS
+          </div>
+
+          <h3>Learning. Building. Improving.</h3>
+
+          <p>
+            Documenting my journey as a student and aspiring software engineer.
+          </p>
+
+          <div class="profile-tags">
+            <span>C</span>
+            <span>C++</span>
+            <span>Java</span>
+            <span>DSA</span>
+          </div>
+
+        </aside>
+
+      </div>
+
+    </section>
+
+    <!-- ABOUT ME -->
+
+    <section id="about">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="section-kicker">A little about me</span>
+
+          <h2>Curious by nature, learning by doing.</h2>
+
+          <p>
+            My journey so far is about strengthening fundamentals,
+            practising consistently, and learning through hands-on activities.
+          </p>
+
+        </div>
+
+        <div class="about-grid">
+
+          <article class="panel reveal">
+
+            <p>
+              I'm Sanvi Shetty, a second-year B.Tech student pursuing
+              Information Science and Engineering at REVA University.
+              I'm interested in programming, problem-solving, and
+              building useful software.
+            </p>
+
+            <p>
+              I'm currently developing my programming foundation through
+              C, C++, Java, and Data Structures and Algorithms.
+              I also explore web development and use practical exercises
+              to understand concepts beyond the classroom.
+            </p>
+
+            <p>
+              I believe consistent practice, collaboration, and learning
+              from mistakes are important parts of becoming a better developer.
+            </p>
+
+          </article>
+
+          <article class="panel reveal">
+
+            <h3 style="margin-bottom:19px">
+              My learning journey
+            </h3>
+
+            <div class="journey-list">
+
+              <div class="journey-item">
+                <div class="journey-icon">01</div>
+                <div>
+                  <strong>Programming fundamentals</strong>
+                  <span>Learning and practising C, C++, and Java.</span>
+                </div>
+              </div>
+
+              <div class="journey-item">
+                <div class="journey-icon">02</div>
+                <div>
+                  <strong>Problem solving</strong>
+                  <span>Working through DSA concepts and coding challenges.</span>
+                </div>
+              </div>
+
+              <div class="journey-item">
+                <div class="journey-icon">03</div>
+                <div>
+                  <strong>Building and collaborating</strong>
+                  <span>Exploring projects, GitHub, and collaborative coding tools.</span>
+                </div>
+              </div>
+
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- ACTIVITIES -->
+
+    <section id="activities">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="section-kicker">Portfolio activities</span>
+
+          <h2>Learning through practical activities.</h2>
+
+          <p>
+            Four activities that represent my early programming
+            and development workflow.
+          </p>
+
+        </div>
+
+        <div class="activities-grid">
+
+          <!-- ACTIVITY 1 -->
+
+          <article class="activity-card reveal">
+
+            <div class="activity-icon" aria-hidden="true">
+              &lt;/&gt;
+            </div>
+
+            <span class="number">ACTIVITY 01</span>
+
+            <h3>Hello World Program</h3>
+
+            <p>
+              Started with a simple Hello World program to understand
+              the basic structure of a program, write code, compile
+              or run it, and view the output.
+            </p>
+
+            <a
+              class="project-link"
+              href="https://github.com/sanvirshetty17-bot/C-coding-practice"
+              target="_blank"
+              rel="noopener noreferrer">
+              View C coding practice ↗
+            </a>
+
+            <span class="tag">Programming basics</span>
+
+          </article>
+
+          <!-- ACTIVITY 2 -->
+
+          <article class="activity-card reveal">
+
+            <div class="activity-icon" aria-hidden="true">
+              ⌘
+            </div>
+
+            <span class="number">ACTIVITY 02</span>
+
+            <h3>VS Code Setup &amp; Extension Tour</h3>
+
+            <p>
+              Set up Visual Studio Code and explored useful extensions
+              and development features, including language support,
+              formatting, GitLens, and Live Share.
+            </p>
+
+            <span class="tag">Development environment</span>
+
+          </article>
+
+          <!-- ACTIVITY 3 -->
+
+          <article class="activity-card reveal">
+
+            <div class="activity-icon" aria-hidden="true">
+              ⇄
+            </div>
+
+            <span class="number">ACTIVITY 03</span>
+
+            <h3>Pair Programming with Live Share</h3>
+
+            <p>
+              Explored collaborative coding with Visual Studio Live Share,
+              allowing collaborators to work in the same coding session
+              and learn together.
+            </p>
+
+            <span class="tag">Collaboration</span>
+
+          </article>
+
+          <!-- ACTIVITY 4 -->
+
+          <article class="activity-card reveal">
+
+            <div class="activity-icon" aria-hidden="true">
+              ⌁
+            </div>
+
+            <span class="number">ACTIVITY 04</span>
+
+            <h3>LeetCode Problem-Solving</h3>
+
+            <p>
+              Practised solving coding problems on LeetCode to strengthen
+              logical thinking, understand problem statements,
+              and apply programming concepts.
+            </p>
+
+            <a
+              class="project-link"
+              href="https://github.com/sanvirshetty17-bot/leetcode-solutions"
+              target="_blank"
+              rel="noopener noreferrer">
+              View LeetCode solutions ↗
+            </a>
+
+            <span class="tag">DSA practice</span>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- PROJECTS -->
+
+    <section id="projects">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="section-kicker">Selected work</span>
+
+          <h2>Projects &amp; practice.</h2>
+
+          <p>
+            A selection of my programming practice and projects.
+            Explore the repositories for source code and updates.
+          </p>
+
+        </div>
+
+        <div class="projects-grid">
+
+          <!-- PROJECT 1 -->
+
+          <article class="project-card reveal">
+
+            <div class="project-top">
+              <div class="project-mark">C</div>
+              <span class="tag">Practice</span>
+            </div>
+
+            <h3>C Coding Practice</h3>
+
+            <p>
+              A collection of C programming exercises covering
+              fundamentals and problem-solving practice.
+            </p>
+
+            <a
+              class="project-link"
+              href="https://github.com/sanvirshetty17-bot/C-coding-practice"
+              target="_blank"
+              rel="noopener noreferrer">
+              View repository ↗
+            </a>
+
+          </article>
+
+          <!-- PROJECT 2 -->
+
+          <article class="project-card reveal">
+
+            <div class="project-top">
+              <div class="project-mark">₹</div>
+              <span class="tag">Web project</span>
+            </div>
+
+            <h3>Personal Finance Manager</h3>
+
+            <p>
+              A web-based personal finance manager project for
+              tracking income, expenses, and financial summaries.
+            </p>
+
+            <a
+              class="project-link"
+              href="https://github.com/sanvirshetty17-bot/Personal-Finance-Manager-Web"
+              target="_blank"
+              rel="noopener noreferrer">
+              View repository ↗
+            </a>
+
+          </article>
+
+          <!-- PROJECT 3 -->
+
+          <article class="project-card reveal">
+
+            <div class="project-top">
+              <div class="project-mark">C</div>
+              <span class="tag">C project</span>
+            </div>
+
+            <h3>Personal Finance Manager in C</h3>
+
+            <p>
+              A C programming project focused on applying programming
+              fundamentals to a practical finance-management use case.
+            </p>
+
+            <a
+              class="project-link"
+              href="https://github.com/sanvirshetty17-bot/Personal-Finance-Manager-C"
+              target="_blank"
+              rel="noopener noreferrer">
+              View repository ↗
+            </a>
+
+          </article>
+
+          <!-- PROJECT 4 -->
+
+          <article class="project-card reveal">
+
+            <div class="project-top">
+              <div class="project-mark">⌁</div>
+              <span class="tag">DSA practice</span>
+            </div>
+
+            <h3>LeetCode Solutions</h3>
+
+            <p>
+              A repository of coding solutions from LeetCode practice,
+              documenting problem-solving and Data Structures and
+              Algorithms learning.
+            </p>
+
+            <a
+              class="project-link"
+              href="https://github.com/sanvirshetty17-bot/leetcode-solutions"
+              target="_blank"
+              rel="noopener noreferrer">
+              View repository ↗
+            </a>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- SKILLS -->
+
+    <section id="skills">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="section-kicker">What I'm learning</span>
+
+          <h2>Skills &amp; toolkit.</h2>
+
+          <p>
+            Technologies and concepts I have been learning and practising.
+          </p>
+
+        </div>
+
+        <div class="skills-wrap">
+
+          <article class="skill-card reveal">
+
+            <h3>Programming &amp; technical skills</h3>
+
+            <div class="chips">
+              <span>C</span>
+              <span>C++</span>
+              <span>Java</span>
+              <span>Data Structures &amp; Algorithms</span>
+              <span>HTML</span>
+              <span>CSS</span>
+              <span>JavaScript</span>
+              <span>Git &amp; GitHub</span>
+              <span>VS Code</span>
+              <span>LeetCode practice</span>
+            </div>
+
+          </article>
+
+          <article class="skill-card reveal">
+
+            <h3>Personal skills</h3>
+
+            <div class="chips">
+              <span>Problem-solving</span>
+              <span>Teamwork and Collaboration</span>
+              <span>Communication</span>
+              <span>Continuous Learning</span>
+            </div>
+
+          </article>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CAREER GOALS -->
+
+    <section id="goals">
+
+      <div class="container">
+
+        <div class="section-heading reveal">
+
+          <span class="section-kicker">Looking ahead</span>
+
+          <h2>Career goals.</h2>
+
+        </div>
+
+        <div class="goal-card reveal">
+
+          <div>
+
+            <h3 style="font-size:1.3rem;margin-bottom:10px">
+              Growing into a software engineer
+            </h3>
+
+            <p>
+              My goal is to strengthen my programming and problem-solving
+              fundamentals, build meaningful projects, and gain practical
+              industry experience. I am working towards securing an
+              internship where I can learn from experienced people,
+              contribute to a team, and continue developing as a
+              software engineer.
+            </p>
+
+          </div>
+
+          <div class="goal-symbol" aria-hidden="true">
+            ↗
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- CONTACT -->
+
+    <section id="contact">
+
+      <div class="container">
+
+        <div class="contact-card reveal">
+
+          <div>
+
+            <span class="section-kicker">Get in touch</span>
+
+            <h2 style="margin-bottom:0">
+              Let's connect.
+            </h2>
+
+            <p>
+              You can explore my coding practice and projects on GitHub.
+            </p>
+
+          </div>
+
+          <a
+            class="btn btn-primary"
+            href="https://github.com/sanvirshetty17-bot"
+            target="_blank"
+            rel="noopener noreferrer">
+            Visit my GitHub ↗
+          </a>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- FOOTER -->
+
+  <footer>
+
+    <div class="container footer-inner">
+
+      <span>
+        © <span id="year"></span> Sanvi Shetty.
+        Built with HTML, CSS &amp; JavaScript.
+      </span>
+
+      <a href="#home">Back to top ↑</a>
+
+    </div>
+
+  </footer>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    // MOBILE NAVIGATION
+
+    const menuToggle = document.getElementById('menuToggle');
+    const navLinks = document.getElementById('navLinks');
+
+    menuToggle.addEventListener('click', () => {
+
+      const isOpen = navLinks.classList.toggle('open');
+
+      menuToggle.setAttribute('aria-expanded', String(isOpen));
+
+      menuToggle.setAttribute(
+        'aria-label',
+        isOpen ? 'Close navigation menu' : 'Open navigation menu'
+      );
+
+      menuToggle.textContent = isOpen ? '✕' : '☰';
+
+    });
+
+    // CLOSE MENU AFTER CLICKING A NAVIGATION LINK
+
+    document.querySelectorAll('.nav-links a').forEach(link => {
+
+      link.addEventListener('click', () => {
+
+        navLinks.classList.remove('open');
+
+        menuToggle.setAttribute('aria-expanded', 'false');
+
+        menuToggle.setAttribute(
+          'aria-label',
+          'Open navigation menu'
+        );
+
+        menuToggle.textContent = '☰';
+
+      });
+
+    });
+
+    // AUTOMATIC COPYRIGHT YEAR
+
+    document.getElementById('year').textContent =
+      new Date().getFullYear();
+
+    // SCROLL REVEAL ANIMATION
+
+    const observer = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          entry.target.classList.add('visible');
+
+          observer.unobserve(entry.target);
+
+        }
+
+      });
+
+    }, {
+      threshold: 0.12
+    });
+
+    document.querySelectorAll('.reveal').forEach(element => {
+
+      observer.observe(element);
+
+    });
+
+    // ACTIVE NAVIGATION LINK
+
+    const sections = document.querySelectorAll('main section[id]');
+
+    const navItems = document.querySelectorAll('.nav-links a');
+
+    const sectionObserver = new IntersectionObserver(entries => {
+
+      entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+          navItems.forEach(link => {
+
+            link.classList.toggle(
+              'active',
+              link.getAttribute('href') === '#' + entry.target.id
+            );
+
+          });
+
+        }
+
+      });
+
+    }, {
+      rootMargin: '-35% 0px -55% 0px'
+    });
+
+    sections.forEach(section => {
+
+      sectionObserver.observe(section);
+
+    });
+
+  </script>
+
+</body>
+</html>
